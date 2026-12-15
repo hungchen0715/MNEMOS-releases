@@ -143,7 +143,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release download "$LLAMA_CPP_RELEASE" --repo ggml-org/llama.cpp -p "llama-${LLAMA_CPP_RELEASE}-bin-win-vulkan-x64.zip" -D "$RUNNER_TEMP"
-          unzip -q "$RUNNER_TEMP/llama-${LLAMA_CPP_RELEASE}-bin-win-vulkan-x64.zip" -d "$RUNNER_TEMP/llama"
+          mkdir -p "$RUNNER_TEMP/llama"; /c/Windows/System32/tar.exe -xf "$RUNNER_TEMP\llama-${LLAMA_CPP_RELEASE}-bin-win-vulkan-x64.zip" -C "$RUNNER_TEMP\llama"
           mkdir -p src/windows/src-tauri/llama
           find "$RUNNER_TEMP/llama" -type f \( -name 'llama-server.exe' -o -name '*.dll' \) -exec cp -v {} src/windows/src-tauri/llama/ \;
           ls -la src/windows/src-tauri/llama
